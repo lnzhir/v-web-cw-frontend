@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@tailwind layout;
+
+
+@font-face {
+  font-family: 'MonaSans-Medium';
+/*  font-style: normal;
+  font-weight: 400;*/
+  src: url("/src/shared/fonts/MonaSans-Medium.ttf");
+}
+
+main {
+  padding: 20px;
+  padding-left: 10%;
+  padding-right: 10%;
+  height: 100%;
+
+}
+
+body {
+  padding: 0;
+  margin: 0;
+
+  font-family: corbel;
+  background-color: whitesmoke;
+}
+
+.link {
+  text-decoration: unset;
+  color: black;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.header {
+  font-family: segoe ui;
+  font-weight: 500;
+}
+
+
+.btn-small {
+  background: rgb(240, 240, 240);
+  border: 1px solid silver;
+  border-radius: 5px;
+
+  padding: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+
+}
+
+.btn-small:hover {
+  background: rgb(220, 220, 220);
+}
+
+.btn-small:active {
+  background: rgb(200, 200, 200);
+}
+
+
+.btn-medium {
+  background: rgb(240, 240, 240);
+  border: 1px solid silver;
+  border-radius: 5px;
+
+  padding: 8px;
+  padding-left: 16px;
+  padding-right: 16px;
+
+}
+
+.btn-medium:hover {
+  background: rgb(220, 220, 220);
+}
+
+.btn-medium:active {
+  background: rgb(200, 200, 200);
+}

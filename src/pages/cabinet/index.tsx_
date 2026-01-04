@@ -1,0 +1,24 @@
+import { List } from '../../widgets/list';
+import { Card } from '../../widgets/card'
+
+
+
+
+
+
+export function FavoritePage()
+{
+	
+}
+
+
+
+export function ProfilePage()
+{
+	return (
+		<>
+			<h3 className="header my-4 text-xl">Избранное</h3>
+			<Card title="Война и мир" subtitle="Автор: Лев Толстой"/>
+		</>
+	);
+}

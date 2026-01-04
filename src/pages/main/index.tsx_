@@ -1,0 +1,53 @@
+import { List } from '../../widgets/list';
+import { Card } from '../../widgets/card';
+
+export function MainPage()
+{
+	return (
+		<>
+			<div className="flex justify-center h-14 bg-white shadow-md rounded-lg border border-gray-300">
+				<button className="w-[15%] bg-gray-200">Книги</button>
+				<button className="w-[15%] hover:bg-gray-200">Авторы</button>
+				<button className="w-[15%] hover:bg-gray-200">Издатели</button>
+				<button className="w-[15%] hover:bg-gray-200">Языки</button>
+			</div>
+
+			<div className="flex pt-6 h-full">
+				<div className="w-[20%] mr-2 bg-white shadow-md rounded-lg border border-gray-300">
+					<List caption="Жанры" elements={
+						<>
+							<li className="flex h-8 px-2 cursor-pointer hover:bg-gray-200">Фантастика</li>
+							<li className="flex h-8 px-2 cursor-pointer hover:bg-gray-200">Роман</li>
+							<li className="flex h-8 px-2 cursor-pointer hover:bg-gray-200">Ужастик</li>
+						</>
+					}/>
+				</div>
+				<div className="w-[80%] ml-2 p-6 bg-white shadow-md rounded-lg border border-gray-300">
+					<div className="flex justify-between mb-4">
+						<div className="">
+							Browsing
+							<span className="ml-2">Титул</span>
+						</div>
+						<div className="">
+							<label htmlFor="order_by">Сортировать по: </label>
+							<select id="order_by" className="border border-black">
+								<option value="name">Название</option>
+								<option value="year">Год выпуска</option>
+							</select>
+						</div>
+					</div>
+					<div>
+						<Card title="Война и мир" subtitle="Автор: Лев Толстой"/>
+					</div>
+					<div className="mt-8">
+						<button className="button h-6 min-w-8 mr-2 cursor-pointer">1</button>
+						<button className="button h-6 min-w-8 mr-2 cursor-pointer">2</button>
+						<span className="mr-2">...</span>
+						<button className="button h-6 min-w-8 mr-2 cursor-pointer">3</button>
+					</div>
+				</div>
+
+			</div>
+		</>
+	);
+}
