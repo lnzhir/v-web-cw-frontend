@@ -15,7 +15,7 @@ export function Card(props: any) {
 				<img src={image} className="h-full m-auto"/>
 			</div>
 			<div className="flex flex-col">
-				<Link className="link text-lg font-semibold" to={href} onClick={onClick}>{title}</Link>
+				<Link className="link text-lg font-medium" to={href} onClick={onClick}>{title}</Link>
 				<span className="">{subtitle}</span>
 			</div>
 		</div>

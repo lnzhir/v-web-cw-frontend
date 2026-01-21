@@ -53,7 +53,7 @@ export function MainLayout() {
 				<div className="h-fit w-[80%] ml-2 p-6 bg-white shadow-md rounded-lg border border-gray-300">
 					<div className="flex justify-between mb-4">
 						<div className="">
-							Просмотр <span className="font-semibold">{store.browsing.title}</span>
+							Просмотр <span className="font-medium">{store.browsing.title}</span>
 						</div>
 						<div className="">
 							<label htmlFor="order_by">Сортировать по: </label>

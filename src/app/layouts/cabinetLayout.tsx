@@ -1,12 +1,28 @@
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useNavigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import { List } from '/src/widgets/list';
 import { Card } from '/src/widgets/card';
-import useMainStore from '/src/app/store';
-import { useUserStore } from '/src/entities/user';
+import { useUserStore, refreshTokensReq } from '/src/entities/user';
+
 
 
 export function CabinetLayout() {
 	const store = useUserStore();
+	const navigate = useNavigate();
+
+	function checkToken() {
+		if (store.refreshToken == null) {
+			navigate("/login");
+		}
+	}
+
+	useEffect(() => {
+		(async () => {
+			checkToken()
+			await store.refreshTokens();
+			checkToken()
+    	})();
+	}, []);
 
 	return (
 		<>

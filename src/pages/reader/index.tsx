@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { type TBook, getBook } from '/src/entities/book'
+import { type TBook, getBook } from '/src/entities/book';
+import { ArrowLeft } from 'lucide-react';
 
 // import { Document, Page, pdfjs } from 'react-pdf';
 // import "react-pdf/dist/Page/TextLayer.css";
@@ -47,20 +48,37 @@ export function ReaderPage() {
 	  //       {/*<Page pageNumber={pageNumber} />*/}
 	  //     </Document>
 		// : <></>
-
-		book ?
-			<Root
-	      source={`${host}/api/Asset/${book.file}`}
-	      className="w-full h-full border overflow-hidden rounded-lg"
-	      loader={<div className="p-4">Loading...</div>}
-	    >
-	      <Pages className="p-4">
-	        <Page>
-	          <CanvasLayer />
-	          <TextLayer />
-	        </Page>
-	      </Pages>
-	    </Root>
-		: <></>
+		<>
+			<header className="shrink-0 flex items-center py-4 px-[10%] h-12 bg-white shadow-md">
+				{
+					book ?
+					<> 
+						<Link
+							className="mr-4"
+							to={`/book/${book.id}`}
+						>
+							<ArrowLeft />
+						</Link>
+						<h4 className="header text-xl">{book.title}</h4>
+					</> : <ArrowLeft />
+				}
+			</header>
+			{
+				book ?
+					<Root
+				      source={`${host}/api/Asset/${book.file}`}
+				      className="w-full h-[calc(100vh_-_48px)] border overflow-hidden rounded-lg"
+				      loader={<div className="p-4">Loading...</div>}
+			    	>
+						<Pages className="p-4 h-full">
+							<Page>
+								<CanvasLayer />
+								<TextLayer />
+							</Page>
+						</Pages>
+			    	</Root>
+				: <></>
+				}
+		</>
 	)
 }

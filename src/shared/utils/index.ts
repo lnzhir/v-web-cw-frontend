@@ -19,10 +19,10 @@ export function Request(method, controller, params={}, body={}) {
 	return fetch(url.href, req)
 	.then(response => {
 		if (!response.ok) {
-			console.log(response)
-			console.log(response.text())
-			throw new Error('Network response was not ok: ' + response.statusText);
+			//console.log(response.json())
+			//throw new Error('Network response was not ok: ' + response.statusText);
+			console.log('Network response was not ok: ' + response.statusText);
 		}
-		return response.json();
+		return response;
 	})
 }

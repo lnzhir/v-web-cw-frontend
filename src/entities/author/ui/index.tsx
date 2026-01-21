@@ -15,13 +15,13 @@ export function AuthorCard(props: any) {
 			</div>
 			<div className="flex flex-col">
 				<Link 
-					className="w-full link text-lg font-semibold" 
+					className="w-full link text-lg font-medium" 
 					to={`/?title=${names}&value=${JSON.stringify({ authors: [{ id: author.id }] })}`}
 				>
 					{names}
 				</Link>
 				<span className="">
-					
+					{`(${author.year} - ${author.year_end})`}
 				</span>
 			</div>
 		</div>

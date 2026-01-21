@@ -18,13 +18,13 @@ export function BookCard(props: any) {
 
 	const setFavorite = async () => {
 		console.log("add")
-		store.addFavorite(book.id);
+		userStore.addFavorite(book.id);
 		setBookInFavorite(true);
 	}
 
 	const removeFavorite = async () => {
 		console.log("remove")
-		store.removeFavorite(book.id);
+		userStore.removeFavorite(book.id);
 		setBookInFavorite(false);
 	}
 
@@ -34,20 +34,20 @@ export function BookCard(props: any) {
 
 
 	return (
-		<div className="flex border border-gray-300 bg-white hover:bg-gray-200 shadow-md rounded-lg p-3 h-28 mb-4">
+		<div className="flex border border-gray-300 bg-white hover:bg-gray-200 shadow-md rounded-lg p-3 h-32 mb-4">
 			<div className="h-full aspect-square border border-black mr-4">
 				{
 					bookInFavorite ?
-					<Star className="absolute cursor-pointer" color="#ffff00" onClick={removeFavorite}/>
+					<Star className="absolute cursor-pointer" color="#ffdd00" onClick={removeFavorite}/>
 					: <Star className="absolute cursor-pointer" onClick={setFavorite}/>
 				}
 				
 				<img src={`${host}/api/Asset/${book.image}`} className="h-full m-auto"/>
 
 			</div>
-			<div className="flex flex-col">
+			<div className="flex flex-col w-[40%] pr-2">
 				<Link 
-					className="link text-lg font-semibold" 
+					className="link text-lg font-medium leading-none mb-1" 
 					to={`/book/${book.id}`}
 				>
 					{book.title}
@@ -58,9 +58,18 @@ export function BookCard(props: any) {
 				>
 					Автор: {names}
 				</Link>
-				<span className="">
-					{book.language.name}
-				</span>
+				<Link 
+					className="link"
+					to={`/?title=${book.language.name}&value=${JSON.stringify({ language_id: book.language.id })}`}
+				>
+					Язык: {book.language.name}
+				</Link>
+			</div>
+			<div className="pl-2 border-l border-gray-300">
+				<h5 className="font-medium">Год</h5>
+				{book.publish_year}
+			</div>
+			<div>
 			</div>
 		</div>
 	)

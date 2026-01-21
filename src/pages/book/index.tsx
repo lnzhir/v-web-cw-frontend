@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams, Link } from "react-router-dom";
-import { type TBook, getBook } from '/src/entities/book'
+import { type TBook, getBook } from '/src/entities/book';
+import { MoveLeft } from 'lucide-react';
 
 export function BookPage() {
 	const { id } = useParams();
@@ -22,6 +23,13 @@ export function BookPage() {
 		<>
 			<div className="flex h-full mt-8 bg-white shadow-md rounded-lg border border-gray-300">
 				<div className="w-[20%] p-4">
+					{/*<Link 
+						className="" 
+						to={document.referrer}
+					>
+						<MoveLeft/>
+					</Link>*/}
+					
 					<div className="border border-black w-full mb-6 aspect-square">
 						{
 							book ? 
@@ -37,13 +45,15 @@ export function BookPage() {
 						: ""
 					}>Читать</Link>
 				</div>
-				<div className="w-[80%] p-4">
-					<h2 className="header text-xl mb-1">{book ? book.title : ""}</h2>
-					<span>Автор {names}</span><br/>
-					<span>Издатель {book ? book.publisher.name : ""}</span>
+				<div className="w-[80%] p-4 text-lg">
+					<h2 className="header text-2xl mb-1">{book ? book.title : ""}</h2>
+					<span>Автор: {names}</span><br/>
+					<span>Издатель: {book ? book.publisher.name : ""}</span><br/>
+					<span>Язык: {book ? book.language.name : ""}</span>
 
-					<h3 className="header text-xl my-2">О книге</h3>
-					<h3 className="header text-xl my-2">Жанры</h3>
+					<h3 className="header text-2xl my-2">О книге</h3>
+					{book ? book.description : ""}
+					<h3 className="header text-2xl my-2">Жанры</h3>
 					{book ? book.__genres__.map((g) => g.name) : ""}
 
 				</div>

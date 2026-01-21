@@ -4,12 +4,79 @@
 @tailwind layout;
 
 
+
 @font-face {
-  font-family: 'MonaSans-Medium';
-/*  font-style: normal;
-  font-weight: 400;*/
-  src: url("/src/shared/fonts/MonaSans-Medium.ttf");
+  font-family: 'HandsetSans';
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 80%;
+  src: url("/src/shared/fonts/HandsetSansUI.otf");
 }
+
+@font-face {
+  font-family: 'HandsetSans Bold';
+  font-style: normal;
+  font-weight: 700;
+  size-adjust: 80%;
+  src: url("/src/shared/fonts/HandsetSansUI-Bold.otf");
+}
+
+
+@font-face {
+  font-family: 'vivoSansGlobal-Regular';
+  font-style: normal;
+  font-weight: 400;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/vivoSansGlobal-Regular.ttf");
+}
+
+@font-face {
+  font-family: 'vivoSansGlobal-Medium';
+  font-style: normal;
+  font-weight: 500;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/vivoSansGlobal-Medium.ttf");
+}
+
+
+@font-face {
+  font-family: 'TT-Regular';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/TT Norms Std Trial Condensed Regular.otf");
+}
+
+@font-face {
+  font-family: 'TT-Medium';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 100%;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/TT Norms Std Trial Condensed Medium.otf.ttf");
+}
+
+
+@font-face {
+  font-family: 'NetflixSans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 110%;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/NetflixSans-Rg.ttf");
+}
+
+@font-face {
+  font-family: 'NetflixSans';
+  font-style: normal;
+  font-weight: 500;
+  font-stretch: 110%;
+  size-adjust: 90%;
+  src: url("/src/shared/fonts/NetflixSans-Md.ttf");
+}
+
+
 
 main {
   padding: 20px;
@@ -17,13 +84,16 @@ main {
   padding-right: 10%;
   height: 100%;
 
+  flex: 1;
 }
 
 body {
   padding: 0;
   margin: 0;
+  height: 100%;
 
-  font-family: corbel;
+  /*font-family: corbel;*/
+  font-family: 'NetflixSans';
   background-color: whitesmoke;
 }
 
@@ -37,7 +107,8 @@ body {
 }
 
 .header {
-  font-family: segoe ui;
+  /*font-family: segoe ui;*/
+  font-family: 'NetflixSans';
   font-weight: 500;
 }
 

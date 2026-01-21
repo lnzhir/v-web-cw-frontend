@@ -7,7 +7,8 @@ import useMainStore from '/src/app/store';
 export function MainBookPage() {
 	const store = useMainStore();
 	const [searchParams, setSearchParams] = useSearchParams();
-	const [books, setBooks] = useState([])
+	
+	// const [books, setBooks] = useState([])
 
 	// const setBooksAsync = async () => {
 	// 	await store.listFavorites();

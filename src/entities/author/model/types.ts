@@ -8,6 +8,8 @@ export type TAuthor = {
 	first_name: number;
 	sur_name: number;
 	last_name: number;
+	year: number;
+	year_end: number;
 }
 
 export type TBookAuthors = {

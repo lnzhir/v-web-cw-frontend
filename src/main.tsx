@@ -9,7 +9,8 @@ const root = document.getElementById('root') as HTMLElement;
 
 root.style.flexDirection = `column`
 root.style.display = `flex`
-
+// root.style.minHeight = `${window.innerHeight}px`
+root.style.minHeight = `100vh`
 
 // function resizeBody() {
 //   root.style.height = ``
